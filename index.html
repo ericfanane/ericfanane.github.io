@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CrossTech Path — Formation en automatisation industrielle pour les jeunes d'Afrique. Arduino, Raspberry Pi, IEC 61131-3, AKILI Platform.">
+<meta name="keywords" content="automatisation, Arduino, Raspberry Pi, AKILI, formation, Afrique, Sahel, IEC 61131-3">
+<meta property="og:title" content="Automatise ton Sahel — CrossTech Path">
+<meta property="og:description" content="Formation complète en automatisation industrielle pour les jeunes d'Afrique du Sahel">
+<meta property="og:url" content="https://crosstechpath.com">
+<title>Automatise ton Sahel — CrossTech Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{background:#0f6e56;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-brand{color:#fff;font-size:16px;font-weight:600}
+.nav-links{display:flex;gap:4px}
+.nav-links a{color:rgba(255,255,255,.8);font-size:13px;padding:7px 14px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{background:rgba(255,255,255,.15);color:#fff}
+.nav-cta{background:rgba(255,255,255,.2);color:#fff;font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.4);font-weight:500;transition:all .2s}
+.nav-cta:hover{background:rgba(255,255,255,.3)}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:2px;transition:.3s}
+
+/* HERO */
+.hero{background:#0f6e56;padding:72px 5% 88px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-20%;width:140%;height:200%;background:radial-gradient(ellipse at 60% 40%,rgba(46,204,113,.15) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);color:#fff;font-size:13px;padding:6px 16px;border-radius:20px;margin-bottom:24px;border:1px solid rgba(255,255,255,.3)}
+.hero h1{color:#fff;font-size:42px;font-weight:600;line-height:1.2;margin-bottom:16px;max-width:640px;margin-left:auto;margin-right:auto}
+.hero h1 span{color:#7ee8b8}
+.hero-sub{color:rgba(255,255,255,.82);font-size:16px;max-width:500px;margin:0 auto 36px;line-height:1.75}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:#0f6e56;font-size:14px;font-weight:600;padding:13px 26px;border-radius:10px;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-white:hover{background:#e8f5f1;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fff;font-size:14px;padding:13px 26px;border-radius:10px;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap;padding-top:40px;border-top:1px solid rgba(255,255,255,.2)}
+.stat{text-align:center}
+.stat-num{font-size:32px;font-weight:700;color:#7ee8b8}
+.stat-label{font-size:12px;color:rgba(255,255,255,.7);margin-top:4px;text-transform:uppercase;letter-spacing:.6px}
+
+/* SECTIONS */
+.container{max-width:800px;margin:0 auto;padding:0 5%}
+section{padding:64px 5%}
+section.alt{background:#fff}
+.section-label{font-size:12px;color:#0f6e56;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-size:26px;font-weight:600;margin-bottom:10px;color:#1a1a2e}
+.section-sub{font-size:15px;color:#666;line-height:1.75;margin-bottom:36px;max-width:600px}
+
+/* MODULES */
+.modules-grid{display:flex;flex-direction:column;gap:10px;max-width:800px;margin:0 auto}
+.module-item{background:#fff;border:1px solid #e8f5f1;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px;transition:all .2s}
+.module-item:hover{border-color:#0f6e56;box-shadow:0 2px 12px rgba(15,110,86,.08)}
+.module-num{width:38px;height:38px;border-radius:50%;background:#0f6e56;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.module-body{flex:1}
+.module-title{font-size:14px;font-weight:600;margin-bottom:3px}
+.module-desc{font-size:12px;color:#888}
+.module-tag{font-size:11px;font-weight:500;padding:4px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.tag-sim{background:#e1f5ee;color:#085041}
+.tag-hw{background:#fef3e2;color:#7c4a00}
+.tag-akili{background:#e8f0fb;color:#1a3a7a}
+.tag-video{background:#f0e8fb;color:#4a1a7a}
+.tag-projet{background:#fde8e8;color:#7a1a1a}
+
+/* ACCESS BUTTONS */
+.access-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;max-width:800px;margin-left:auto;margin-right:auto}
+.access-btn{flex:1;min-width:180px;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border:none;transition:all .2s}
+.access-direct{background:#0f6e56;color:#fff}
+.access-direct:hover{background:#085041}
+.access-lip{background:#e8f0fb;color:#1a3a7a;border:1px solid #c5d5f5}
+.access-lip:hover{background:#d5e5f8}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;max-width:800px;margin:0 auto}
+.price-card{background:#fff;border:1px solid #eee;border-radius:14px;padding:22px;text-align:center;transition:all .2s}
+.price-card:hover{box-shadow:0 4px 20px rgba(15,110,86,.1)}
+.price-card.featured{border:2px solid #0f6e56}
+.featured-tag{background:#e1f5ee;color:#085041;font-size:11px;font-weight:600;padding:4px 12px;border-radius:10px;display:inline-block;margin-bottom:14px}
+.price-name{font-size:13px;color:#888;margin-bottom:10px}
+.price-amount{font-size:30px;font-weight:700;color:#0f6e56;line-height:1}
+.price-currency{font-size:14px;color:#888;margin-bottom:4px}
+.price-period{font-size:12px;color:#aaa;margin-bottom:18px}
+.price-list{list-style:none;text-align:left;margin-bottom:22px}
+.price-list li{font-size:12px;color:#555;padding:4px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.5}
+.price-list li::before{content:'✓';color:#0f6e56;font-weight:700;flex-shrink:0;margin-top:1px}
+.btn-get{width:100%;padding:11px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;border:1.5px solid #ddd;background:#fff;color:#333}
+.btn-get:hover{border-color:#0f6e56;color:#0f6e56}
+.btn-get.primary{background:#0f6e56;color:#fff;border:none}
+.btn-get.primary:hover{background:#085041}
+
+/* TUTOR */
+.tutor-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:28px;display:flex;gap:24px;align-items:flex-start;max-width:800px;margin:0 auto}
+.tutor-avatar{width:72px;height:72px;border-radius:50%;background:#0f6e56;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;flex-shrink:0}
+.tutor-name{font-size:18px;font-weight:600;margin-bottom:5px}
+.tutor-role{font-size:14px;color:#666;margin-bottom:14px}
+.tutor-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tutor-tag{font-size:12px;background:#f0f4f8;color:#444;padding:4px 10px;border-radius:8px;border:1px solid #e4e8ed}
+.tutor-bio{font-size:14px;color:#555;line-height:1.75;margin-top:14px}
+
+/* BOOKS */
+.books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:800px;margin:0 auto}
+.book-card{background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;transition:all .2s}
+.book-card:hover{box-shadow:0 4px 20px rgba(15,110,86,.1);transform:translateY(-2px)}
+.book-cover{height:130px;display:flex;align-items:center;justify-content:center}
+.book-cover.c1{background:#0f6e56}
+.book-cover.c2{background:#085041}
+.book-cover.c3{background:#1d9e75}
+.book-icon{font-size:48px;color:rgba(255,255,255,.9)}
+.book-info{padding:16px}
+.book-title{font-size:14px;font-weight:600;margin-bottom:5px}
+.book-desc{font-size:12px;color:#888;margin-bottom:12px;line-height:1.5}
+.book-btn{font-size:13px;color:#0f6e56;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:none;border:none;padding:0}
+
+/* AKILI SECTION */
+.akili-band{background:#0f6e56;padding:56px 5%;text-align:center}
+.akili-band h2{color:#fff;font-size:26px;font-weight:600;margin-bottom:12px}
+.akili-band p{color:rgba(255,255,255,.82);font-size:15px;max-width:520px;margin:0 auto 28px;line-height:1.75}
+.akili-features{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.akili-feat{background:rgba(255,255,255,.15);border-radius:10px;padding:10px 18px;color:#fff;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.25)}
+.akili-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* TOOLS */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:800px;margin:0 auto}
+.tool-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;text-align:center}
+.tool-icon{font-size:28px;margin-bottom:10px}
+.tool-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.tool-desc{font-size:12px;color:#888}
+.tool-badge{font-size:11px;background:#e1f5ee;color:#085041;padding:3px 8px;border-radius:8px;display:inline-block;margin-top:8px}
+
+/* FAQ */
+.faq{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid #eee;padding:18px 0}
+.faq-q{font-size:15px;font-weight:600;margin-bottom:8px;color:#1a1a2e}
+.faq-a{font-size:14px;color:#666;line-height:1.7}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:800px;margin:0 auto}
+.contact-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:20px;text-align:center}
+.contact-icon{font-size:28px;color:#0f6e56;margin-bottom:10px}
+.contact-label{font-size:12px;color:#888;margin-bottom:4px}
+.contact-value{font-size:14px;font-weight:600}
+
+/* FOOTER */
+footer{background:#04342c;padding:40px 5%;text-align:center}
+.footer-logo{color:#7ee8b8;font-size:18px;font-weight:700;margin-bottom:6px}
+.footer-sub{color:rgba(255,255,255,.6);font-size:13px;margin-bottom:20px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.footer-links a{color:rgba(255,255,255,.6);font-size:13px;transition:.2s}
+.footer-links a:hover{color:#7ee8b8}
+.footer-copy{color:rgba(255,255,255,.35);font-size:12px}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:28px}
+  .nav-links{display:none}
+  .burger{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:52px;left:0;right:0;background:#0f6e56;padding:16px;gap:4px}
+  .hero-stats{gap:24px}
+  .stat-num{font-size:24px}
+  .tutor-card{flex-direction:column}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-dot"></div>
+    <span class="nav-brand">CrossTech Path</span>
+  </div>
+  <div class="nav-links" id="navlinks">
+    <a href="#cours">Cours</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#akili">AKILI</a>
+    <a href="#livres">Livres</a>
+    <a href="#tuteur">Tuteur</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('cours').scrollIntoView({behavior:'smooth'})">Commencer</button>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">&#x1F30D; Pour les jeunes du Sahel — AES (Burkina, Mali, Niger)</div>
+  <h1>Automatise ton <span>Sahel</span></h1>
+  <p class="hero-sub">Formation complète en automatisation industrielle. Arduino, Raspberry Pi, IEC 61131-3 et AKILI Platform. 100% en ligne, accessible sur smartphone.</p>
+  <div class="hero-btns">
+    <button class="btn-white" onclick="document.getElementById('cours').scrollIntoView({behavior:'smooth'})">&#9654; Commencer gratuitement</button>
+    <a href="https://liptalink.com" target="_blank" class="btn-outline">&#x1F517; Accès via Liptalink</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Modules</div></div>
+    <div class="stat"><div class="stat-num">24h</div><div class="stat-label">De formation</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">En ligne</div></div>
+    <div class="stat"><div class="stat-num">0 FCFA</div><div class="stat-label">Pour commencer</div></div>
+  </div>
+</div>
+
+<!-- COURS -->
+<section id="cours">
+  <div class="container">
+    <div class="section-label">Le cours</div>
+    <div class="section-title">10 modules — du capteur au système industriel</div>
+    <div class="section-sub">Chaque module alterne théorie, simulation en ligne et pratique hardware. Conçu pour fonctionner sur smartphone avec connexion 3G.</div>
+  </div>
+  <div class="modules-grid container">
+    <div class="module-item"><div class="module-num">1</div><div class="module-body"><div class="module-title">L'automatisation au Sahel</div><div class="module-desc">Pourquoi c'est urgent — eau, vaccins, énergie, agriculture</div></div><span class="module-tag tag-video">Vidéo</span></div>
+    <div class="module-item"><div class="module-num">2</div><div class="module-body"><div class="module-title">Capteurs et actionneurs</div><div class="module-desc">Mesurer, décider, agir — les 3 piliers de l'automatisation</div></div><span class="module-tag tag-sim">Simulation</span></div>
+    <div class="module-item"><div class="module-num">3</div><div class="module-body"><div class="module-title">Arduino C++ : bases</div><div class="module-desc">Premier programme, LED, capteur DHT22 — sur Wokwi</div></div><span class="module-tag tag-hw">Hardware</span></div>
+    <div class="module-item"><div class="module-num">4</div><div class="module-body"><div class="module-title">Irrigation automatique</div><div class="module-desc">Capteur sol, pompe, économiser 40% d'eau au Sahel</div></div><span class="module-tag tag-hw">Hardware</span></div>
+    <div class="module-item"><div class="module-num">5</div><div class="module-body"><div class="module-title">Énergie solaire</div><div class="module-desc">ADS1115, gestion batterie, village hors réseau</div></div><span class="module-tag tag-hw">Hardware</span></div>
+    <div class="module-item"><div class="module-num">6</div><div class="module-body"><div class="module-title">IEC 61131-3</div><div class="module-desc">Ladder Diagram et Structured Text — standard industriel mondial</div></div><span class="module-tag tag-sim">OpenPLC</span></div>
+    <div class="module-item"><div class="module-num">7</div><div class="module-body"><div class="module-title">Raspberry Pi comme automate</div><div class="module-desc">GPIO, I2C, accès distant depuis smartphone</div></div><span class="module-tag tag-hw">Hardware</span></div>
+    <div class="module-item"><div class="module-num">8</div><div class="module-body"><div class="module-title">AKILI Platform</div><div class="module-desc">Automatiser sans coder — règles en français naturel</div></div><span class="module-tag tag-akili">AKILI</span></div>
+    <div class="module-item"><div class="module-num">9</div><div class="module-body"><div class="module-title">Projet Sahel</div><div class="module-desc">Votre application réelle : irrigation, cold chain, eau, énergie</div></div><span class="module-tag tag-projet">Projet</span></div>
+    <div class="module-item"><div class="module-num">10</div><div class="module-body"><div class="module-title">Devenir installateur AKILI</div><div class="module-desc">Créer votre activité, revenus récurrents en FCFA</div></div><span class="module-tag tag-akili">Business</span></div>
+  </div>
+  <div class="access-row container">
+    <button class="access-btn access-direct" onclick="alert('Paiement direct — Wave / Orange Money bientôt disponible')">&#x1F4B3; Acquérir directement (Wave / Orange Money)</button>
+    <a href="https://liptalink.com" target="_blank" class="access-btn access-lip">&#x1F517; Accéder via Liptalink</a>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="alt">
+  <div class="container">
+    <div class="section-label">Tarifs</div>
+    <div class="section-title">Choisissez votre formule</div>
+    <div class="section-sub">Cours gratuit pour le plus grand nombre. Certification et tutorat pour ceux qui veulent aller plus loin.</div>
+  </div>
+  <div class="pricing-grid container">
+    <div class="price-card">
+      <div class="price-name">Gratuit</div>
+      <div class="price-amount">0</div>
+      <div class="price-currency">FCFA</div>
+      <div class="price-period">Pour toujours</div>
+      <ul class="price-list">
+        <li>10 modules complets</li>
+        <li>Simulations en ligne</li>
+        <li>Forum communauté</li>
+        <li>Accès démo AKILI</li>
+        <li>Vidéos Vimeo</li>
+      </ul>
+      <button class="btn-get" onclick="document.getElementById('cours').scrollIntoView({behavior:'smooth'})">Commencer</button>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-tag">Recommandé</div>
+      <div class="price-name">Certifié</div>
+      <div class="price-amount">5 000</div>
+      <div class="price-currency">FCFA</div>
+      <div class="price-period">Paiement unique</div>
+      <ul class="price-list">
+        <li>Tout le gratuit</li>
+        <li>Attestation officielle</li>
+        <li>QR code vérifiable</li>
+        <li>Accès AKILI 3 mois</li>
+        <li>Livre numérique inclus</li>
+      </ul>
+      <button class="btn-get primary">Obtenir</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Tutorat premium</div>
+      <div class="price-amount">25 000</div>
+      <div class="price-currency">FCFA</div>
+      <div class="price-period">Par mois</div>
+      <ul class="price-list">
+        <li>Tout le certifié</li>
+        <li>2 sessions live/mois</li>
+        <li>Correction de projet</li>
+        <li>WhatsApp direct Eric</li>
+        <li>Certificat signé</li>
+      </ul>
+      <button class="btn-get" onclick="window.open('mailto:info@akilijuma.org?subject=Tutorat premium')">Réserver</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Installateur AKILI</div>
+      <div class="price-amount">50 000</div>
+      <div class="price-currency">FCFA</div>
+      <div class="price-period">Paiement unique</div>
+      <ul class="price-list">
+        <li>Formation complète</li>
+        <li>Kit installateur</li>
+        <li>Licence revendeur</li>
+        <li>Support technique</li>
+        <li>Réseau partenaires</li>
+      </ul>
+      <button class="btn-get" onclick="window.open('mailto:info@akilijuma.org?subject=Installateur AKILI')">Devenir installateur</button>
+    </div>
+  </div>
+</section>
+
+<!-- OUTILS -->
+<section id="outils">
+  <div class="container">
+    <div class="section-label">Outils</div>
+    <div class="section-title">100% gratuit, 100% smartphone compatible</div>
+    <div class="section-sub">Tous les outils fonctionnent sur smartphone, tablette et ordinateur. Connexion 3G suffisante.</div>
+  </div>
+  <div class="tools-grid container">
+    <div class="tool-card"><div class="tool-icon">&#x1F527;</div><div class="tool-name">TinkerCAD</div><div class="tool-desc">Simulation Arduino en ligne</div><div class="tool-badge">Gratuit</div></div>
+    <div class="tool-card"><div class="tool-icon">&#x26A1;</div><div class="tool-name">Wokwi</div><div class="tool-desc">Simulation avancée Arduino/Pi</div><div class="tool-badge">Gratuit</div></div>
+    <div class="tool-card"><div class="tool-icon">&#x1F4BB;</div><div class="tool-name">OpenPLC Editor</div><div class="tool-desc">Programmation IEC 61131-3</div><div class="tool-badge">Gratuit</div></div>
+    <div class="tool-card"><div class="tool-icon">&#x1F4F1;</div><div class="tool-name">AKILI Platform</div><div class="tool-desc">Démo live accessible en ligne</div><div class="tool-badge">Inclus</div></div>
+    <div class="tool-card"><div class="tool-icon">&#x1F4F9;</div><div class="tool-name">Vidéos Vimeo</div><div class="tool-desc">Démonstrations hardware</div><div class="tool-badge">Gratuit</div></div>
+    <div class="tool-card"><div class="tool-icon">&#x1F4AC;</div><div class="tool-name">Forum Liptalink</div><div class="tool-desc">Communauté d'apprenants</div><div class="tool-badge">Gratuit</div></div>
+  </div>
+</section>
+
+<!-- AKILI -->
+<div class="akili-band" id="akili">
+  <h2>AKILI Platform — Solution industrielle africaine</h2>
+  <p>Plateforme IoT industrielle sur Raspberry Pi. 16 modules préconfigurés, intelligence artificielle intégrée, surveillance en temps réel. Conçu en Afrique pour l'Afrique.</p>
+  <div class="akili-features">
+    <div class="akili-feat">&#x2744; Cold chain & Pharmacie</div>
+    <div class="akili-feat">&#x1F33F; Agriculture & Irrigation</div>
+    <div class="akili-feat">&#x2600; Énergie solaire</div>
+    <div class="akili-feat">&#x1F4A7; Gestion de l'eau</div>
+    <div class="akili-feat">&#x1FA7A; Santé & Vaccins</div>
+  </div>
+  <div class="akili-btns">
+    <a href="https://akilijuma.org" target="_blank" class="btn-white">&#x1F441; Voir la démo AKILI</a>
+    <button class="btn-outline" onclick="window.open('mailto:info@akilijuma.org?subject=Installateur AKILI')">&#x1F527; Devenir installateur</button>
+  </div>
+</div>
+
+<!-- TUTEUR -->
+<section id="tuteur" class="alt">
+  <div class="container">
+    <div class="section-label">Votre formateur</div>
+    <div class="section-title">Eric Fanane</div>
+    <div class="section-sub">Ingénieur automaticien, enseignant certifié, fondateur de CrossTech Path et créateur de la plateforme AKILI.</div>
+  </div>
+  <div class="tutor-card container">
+    <div class="tutor-avatar">EF</div>
+    <div style="flex:1">
+      <div class="tutor-name">Eric Fanane</div>
+      <div class="tutor-role">Senior Lecturer — Ingénieur Automaticien — Fondateur AKILI</div>
+      <div class="tutor-tags">
+        <span class="tutor-tag">25 ans d'enseignement</span>
+        <span class="tutor-tag">STI Stockholm</span>
+        <span class="tutor-tag">INP-HB Yamoussoukro</span>
+        <span class="tutor-tag">ENS Koudougou</span>
+        <span class="tutor-tag">Bilingue FR/EN</span>
+        <span class="tutor-tag">Créateur AKILI Platform</span>
+        <span class="tutor-tag">Auteur publié Lulu.com</span>
+      </div>
+      <div class="tutor-bio">Ingénieur de formation suédoise (STI Stockholm) et enseignant certifié (ENS Koudougou), Eric Fanane a développé la plateforme AKILI IoT pour répondre aux besoins industriels africains. Avec 25 ans d'expérience au Lycée Technique de Ouagadougou et une double formation en automatisation et thermodynamique, il transmet des compétences directement applicables dans le contexte du Sahel.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRES -->
+<section id="livres">
+  <div class="container">
+    <div class="section-label">Publications</div>
+    <div class="section-title">Livres disponibles sur Lulu.com</div>
+    <div class="section-sub">Téléchargeables en PDF ou disponibles en version imprimée. Complément idéal du cours en ligne.</div>
+  </div>
+  <div class="books-grid container">
+    <div class="book-card">
+      <div class="book-cover c1"><div class="book-icon">&#x26A1;</div></div>
+      <div class="book-info">
+        <div class="book-title">Automatise ton Sahel</div>
+        <div class="book-desc">Manuel complet du cours avec schémas et exemples concrets AES. Format 6×9.</div>
+        <button class="book-btn" onclick="window.open('https://lulu.com','_blank')">&#x2B07; Télécharger sur Lulu</button>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover c2"><div class="book-icon">&#x1F4BB;</div></div>
+      <div class="book-info">
+        <div class="book-title">AAL — The AKILI Automation Language</div>
+        <div class="book-desc">Référence complète du langage AAL v2.0 — 15 chapitres, 20 programmes.</div>
+        <button class="book-btn" onclick="window.open('https://lulu.com','_blank')">&#x2B07; Télécharger sur Lulu</button>
+      </div>
+    </div>
+    <div class="book-card">
+      <div class="book-cover c3"><div class="book-icon">&#x1F4A1;</div></div>
+      <div class="book-info">
+        <div class="book-title">AKILI Good Wisdom</div>
+        <div class="book-desc">L'histoire de la construction de la plateforme AKILI — vision et parcours.</div>
+        <button class="book-btn" onclick="window.open('https://lulu.com','_blank')">&#x2B07; Télécharger sur Lulu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <div class="section-title">Questions fréquentes</div>
+    <div class="section-sub">Tout ce que vous devez savoir avant de commencer.</div>
+  </div>
+  <div class="faq container">
+    <div class="faq-item"><div class="faq-q">Ai-je besoin d'un ordinateur ?</div><div class="faq-a">Non — les simulations et vidéos fonctionnent sur smartphone. Seul le module OpenPLC nécessite un ordinateur ou une tablette. Les modules hardware peuvent être réalisés avec un Raspberry Pi ou Arduino peu coûteux.</div></div>
+    <div class="faq-item"><div class="faq-q">Quelle connexion internet est nécessaire ?</div><div class="faq-a">Une connexion 3G suffit pour accéder aux cours, simulations et vidéos. Les contenus peuvent être téléchargés pour un usage hors ligne.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment obtenir mon certificat ?</div><div class="faq-a">Complétez les 10 modules, obtenez 70% au QCM final et soumettez votre projet. Le certificat est généré automatiquement et vérifiable par QR code. Le paiement de 5 000 FCFA est requis pour l'attestation officielle.</div></div>
+    <div class="faq-item"><div class="faq-q">Qu'est-ce que la formule Installateur AKILI ?</div><div class="faq-a">Vous apprenez à installer et configurer la plateforme AKILI chez des clients (pharmacies, entrepôts, fermes). Vous devenez revendeur agréé et recevez une commission sur chaque abonnement client à 30-50€/mois.</div></div>
+    <div class="faq-item"><div class="faq-q">Comment payer en FCFA ?</div><div class="faq-a">Paiement via Wave, Orange Money et Mobile Money disponibles. Contactez-nous sur WhatsApp au +46 729 394 171 pour finaliser votre inscription.</div></div>
+    <div class="faq-item"><div class="faq-q">Le cours est-il disponible sur Liptalink ?</div><div class="faq-a">Oui — vous pouvez accéder au cours directement sur ce site ou via la plateforme Liptalink. Les deux options donnent accès aux mêmes contenus.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <div class="section-title">Nous contacter</div>
+    <div class="section-sub">Pour toute question sur le cours, le tutorat ou AKILI Platform.</div>
+  </div>
+  <div class="contact-grid container">
+    <div class="contact-card">
+      <div class="contact-icon">&#x1F4E7;</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:info@akilijuma.org">info@akilijuma.org</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">&#x1F4F1;</div>
+      <div class="contact-label">WhatsApp</div>
+      <div class="contact-value"><a href="https://wa.me/46729394171">+46 729 394 171</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">&#x1F310;</div>
+      <div class="contact-label">Site AKILI</div>
+      <div class="contact-value"><a href="https://akilijuma.org" target="_blank">akilijuma.org</a></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">&#x1F4DA;</div>
+      <div class="contact-label">Liptalink</div>
+      <div class="contact-value"><a href="https://liptalink.com" target="_blank">liptalink.com</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CrossTech Path — AKILI JUMA</div>
+  <div class="footer-sub">Formation en automatisation industrielle pour l'Afrique</div>
+  <div class="footer-links">
+    <a href="#cours">Cours</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#akili">AKILI</a>
+    <a href="#livres">Livres</a>
+    <a href="https://akilijuma.org" target="_blank">akilijuma.org</a>
+    <a href="https://github.com/ericfanane" target="_blank">GitHub</a>
+    <a href="mailto:info@akilijuma.org">Contact</a>
+  </div>
+  <div class="footer-copy">SIRET 89948505600019 — CrossTech Path / AKILI JUMA — Paris, France &bull; Sundsvall, Sweden</div>
+</footer>
+
+<script>
+document.getElementById('burger').addEventListener('click',function(){
+  document.getElementById('navlinks').classList.toggle('open');
+});
+document.querySelectorAll('#navlinks a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('navlinks').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
